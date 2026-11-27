@@ -246,4 +246,4 @@ When the bot starts, every place is looked up, and one that doesn't name a room 
 - A boss's early spawn window in circuits ([#80](https://github.com/jyurkiw/mudparty/issues/80)).
 - A circuit's `when` is checked as it sets off, so a bot worn below it on the way still goes in ([#88](https://github.com/jyurkiw/mudparty/issues/88)).
 - Fleeing a fight ([#16](https://github.com/jyurkiw/mudparty/issues/16)).
-- One bot running several characters together: the 1.1 party director ([#59](https://github.com/jyurkiw/mudparty/issues/59)).
+- One bot running several characters together: the 1.2 party director ([#59](https://github.com/jyurkiw/mudparty/issues/59)).

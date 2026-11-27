@@ -1,6 +1,6 @@
 mudparty is a party client and server for MajorMUD on [silvermere](https://github.com/jyurkiw/silvermere). You play your main character in MudPlay, and mudparty runs the rest of the party as headless bots, each with its own link to the game. A bot can also run a character by itself, through a routine written in YAML.
 
-This wiki covers every setting and every script you write by hand. Until the web page can build them (milestone 1.2), you write all of mudparty's files yourself.
+This wiki covers every setting and every script you write by hand. Until the web page can build character files (milestone 1.1, [#95](https://github.com/jyurkiw/mudparty/issues/95)), you write all of mudparty's files yourself.
 
 ## Start here
 

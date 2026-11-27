@@ -25,8 +25,9 @@ What mudparty doesn't do yet, and the open issues worth knowing about while you 
 
 | Feature | Issue |
 |---|---|
-| One bot running several characters together: the party director (1.1) | [#59](https://github.com/jyurkiw/mudparty/issues/59), [#54](https://github.com/jyurkiw/mudparty/issues/54) |
-| Building these files from the web page (1.2) | [#58](https://github.com/jyurkiw/mudparty/issues/58) |
+| One bot running several characters together: the party director (1.2) | [#59](https://github.com/jyurkiw/mudparty/issues/59), [#54](https://github.com/jyurkiw/mudparty/issues/54) |
+| Building character files from the web page, a validator for traps, and reloading a running bot (1.1, goal [#95](https://github.com/jyurkiw/mudparty/issues/95)) | [#58](https://github.com/jyurkiw/mudparty/issues/58), [#93](https://github.com/jyurkiw/mudparty/issues/93), [#94](https://github.com/jyurkiw/mudparty/issues/94) |
+| Building routines and places on the page, with the map (1.2) | [#71](https://github.com/jyurkiw/mudparty/issues/71) |
 | A map on the web page | [#69](https://github.com/jyurkiw/mudparty/issues/69), [#70](https://github.com/jyurkiw/mudparty/issues/70), [#71](https://github.com/jyurkiw/mudparty/issues/71) |
 | Walking paths and loops; MegaMud `.mp` paths | [#18](https://github.com/jyurkiw/mudparty/issues/18), [#13](https://github.com/jyurkiw/mudparty/issues/13) |
 | Sweeps: visiting an area's rooms | [#68](https://github.com/jyurkiw/mudparty/issues/68) |
