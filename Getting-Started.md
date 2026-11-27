@@ -76,7 +76,7 @@ rest:
   start_when_any: { hp: 50%, mp: 20% }
 ```
 
-The character must already exist in the game: mudparty logs characters in, it doesn't create them.
+The character must already exist in the game: mudparty logs characters in, it doesn't create them. The file must end in `.yaml` (a `.yml` is ignored), and a fighter needs its `melee: a`, or it never attacks.
 
 **4. Compile the room files** (needed for walking and routines; harmless otherwise):
 

@@ -1,6 +1,10 @@
 One YAML file per character in `characters/`, named after it: `characters/Ermias.yaml` for Ermias. A file with a `login` can run as a bot; one without (your main character's) can't.
 
-The server watches `characters/`. An edited file shows on the character's card at once, and a file that doesn't read shows its error there. A running bot takes a new `statline` straight away; for any other change, stop and start the bot.
+**The extension must be `.yaml`.** A `characters/Ermias.yml` is ignored without a word, and no card appears.
+
+The server watches `characters/`. An edited file shows on the character's card at once, and a file that doesn't read shows its error there. A running bot takes a new `statline` straight away; for any other change, stop and start the bot (reloading a running bot is [#94](https://github.com/jyurkiw/mudparty/issues/94)).
+
+**A bot needs a way to attack.** `targeting` only picks the target. Without `melee: a` (or spell `tiers`), the bot picks targets and never attacks, and nothing says why ([#93](https://github.com/jyurkiw/mudparty/issues/93) is a validator to catch traps like this).
 
 ## A bot that follows you
 

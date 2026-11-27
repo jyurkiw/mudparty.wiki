@@ -6,10 +6,12 @@ What mudparty doesn't do yet, and the open issues worth knowing about while you 
 |---|---|---|
 | `fight_back` rarely fires | It answers only `<monster> moves to attack you!`; most attacks print the monster's own words. Name monsters in `priority` instead. | [#85](https://github.com/jyurkiw/mudparty/issues/85) |
 | `priority: ["*"]` attacks shopkeepers | Shopkeepers and guards are monsters to the game. Name the monsters a bot should fight. | [#89](https://github.com/jyurkiw/mudparty/issues/89) |
-| `melee` defaults to `none` | A fighter with no `melee: a` never swings. | |
+| `melee` defaults to `none` | A bot with targeting rules but no `melee: a` and no `tiers` picks targets and never attacks, silently. | [#93](https://github.com/jyurkiw/mudparty/issues/93) |
+| `.yml` files are ignored | Only `characters/*.yaml` (and `routines/*.yaml`) are read; a `.yml` file gets no card and no error. | [#93](https://github.com/jyurkiw/mudparty/issues/93) |
 | `rest.start_when_any` defaults to nothing | A bot with no start line never rests by itself. | |
 | A statline of `Off` | silvermere sends no prompt, so a bot can't finish logging in. Turn the statline on first. | [#50](https://github.com/jyurkiw/mudparty/issues/50) |
-| Editing a running bot's file | Only a new `statline` applies at once; stop and start the bot for anything else. | |
+| Editing a running bot's file | Only a new `statline` applies at once; stop and start the bot for anything else. | [#94](https://github.com/jyurkiw/mudparty/issues/94) |
+| `secrets.yaml` | Read only when the server starts: restart it after adding a password. | [#94](https://github.com/jyurkiw/mudparty/issues/94) |
 | Arrivals aren't read | A monster walking in isn't seen until the room is drawn again; a camp looks every 5 s for this. | [#85](https://github.com/jyurkiw/mudparty/issues/85) |
 | An attack sent twice | Just after `*Combat Engaged*`, now and then, which turns combat off for a moment. Kills still happen. | [#87](https://github.com/jyurkiw/mudparty/issues/87) |
 | A torch that burns out | Replaced only at the next gear check, after a rest. | [#86](https://github.com/jyurkiw/mudparty/issues/86) |
