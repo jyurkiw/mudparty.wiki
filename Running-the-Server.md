@@ -25,8 +25,8 @@ On start the server:
 
 1. reads `mudparty.toml` and `secrets.yaml`;
 2. imports the game data from `silvermere.db` into `gamedata/`, the first time;
-3. reads every file in `characters/`, and watches the folder for changes;
-4. starts every bot whose file says `autostart: true`;
+3. reads every file in `characters/` and `parties/`, and watches both folders for changes;
+4. logs nobody in: you log characters in from the page's **Characters** page (a file's `autostart` is still read, but does nothing);
 5. serves the web page on `listen.client_hub` and the MudPlay proxy on `listen.proxy`, and prints both addresses.
 
 ## Stopping
@@ -35,7 +35,38 @@ Ctrl-C logs every character off cleanly before the server exits: each bot breaks
 
 ## The web page
 
-Open `http://127.0.0.1:7171/` (or your `listen.client_hub`). It has one card per character file, your main character first.
+> **Coming with [#131](https://github.com/jyurkiw/mudparty/issues/131)–[#133](https://github.com/jyurkiw/mudparty/issues/133)** (open pull requests): the Characters page, the card's ✕, party files, and no automatic logins. Until they merge, each card has **Start** and **Stop**, and `autostart: true` starts a bot with the server.
+
+Open `http://127.0.0.1:7171/` (or your `listen.client_hub`). Its top bar links two pages, **Status** (`/#status`, the cards) and **Characters** (`/#characters`); the browser's back and forward buttons move between them.
+
+### Characters
+
+The characters you can log in: those with a character file, a `login` and a password in `secrets.yaml`. The others are named on a line at the bottom, with why: your main character (it plays through MudPlay), a file with no `login`, or no password yet.
+
+Each row shows the name, class, level (as its sheet last said) and what it's doing, with **Log in**, or **Log out** while it's in play, and a **Move to…** menu.
+
+- **Parties** come first, each in a box, with its members in order and the leader marked ★. Press another member's ☆ to make it the leader.
+  - **Log in party** logs in every member not in play: the leader first, then the others a second apart, so they find it in the game to join. It passes over any it can't log in, and says who.
+  - **Log out party** logs out every member the server runs, the leader last.
+  - **Rename** edits the name in place: Enter saves, Escape leaves it.
+  - **Delete** asks first. Its members go back to the pool, and nobody is logged out.
+  - A party's problems show in its box: a member with no character file (greyed), a leader who isn't a member, a member who's in another party first.
+- **New party** asks for a name.
+- **Not in a party** lists the rest.
+- **Moving a character**: drag its row onto a party (it leaves any other), or onto **Not in a party** to take it out. **Move to…** does the same from a touch screen or the keyboard. Your main character can be dragged from the bottom line, to lead a party.
+- **A member moved while it plays** takes the change at its next login, and its row says so (`joins Grond at its next login`). Its card's ↻ restarts it on the change now.
+
+Every change is written to the party's file at once. See [Parties](Parties-and-Remote-Commands#party-files).
+
+### Status
+
+The cards of the characters in play, your main character first:
+
+- every character with a session: logging in, in the game, reconnecting or logging off;
+- your main character, always;
+- a bot that went offline by itself (its login failed, it was taken over, its link dropped for good), with the reason, until its ✕ dismisses it. A bot you log out leaves at once.
+
+With nobody in play, Status says so and links to Characters.
 
 **Each card shows:** the name and class; HP and MP bars, and a purple XP bar with the experience still needed for the next level (or that it's ready to train); the room (map, room and name); what it's doing (`offline`, `connecting`, `logging_in`, `reconnecting`, `logging_off`, or in the game `fighting`, `resting`, `waiting` or `idle`); its target and the attack on it (a cast code or `melee`); the switches and who holds it; its party state; the routine's part and notes; a walk under way; why it last went offline; and a file error. Its **Sheet** and **History** buttons open windows (below).
 
@@ -43,13 +74,20 @@ Open `http://127.0.0.1:7171/` (or your `listen.client_hub`). It has one card per
 
 | Control | Does |
 |---|---|
-| **Start** / **Stop** | Starts it as a bot, or logs it off. |
+| **↻** (right of the activity pill) | Reads its file again. See [reloading a file](#reloading-a-file). |
+| red **✕** (right of ↻) | Logs it out; on a card kept after it went offline by itself, takes the card off Status. A character played in MudPlay has none: log it out there. |
 | **Wait** / **Ok** | A hold, as `@wait` and `@ok` (held by `web`). |
 | **Pause** / **Go on** | Pauses movement, automation and the routine, as `@stop`; and goes on, as `@rego`. |
 | combat, nuke, rest, all | The switches, as `@auto-combat`, `@auto-nuke`, `@auto-rest` and `@auto-all`. |
 | **Kill** box | Attack this monster first, until it dies, as `@kill`. |
 | **Go** box | Walk to a place. See [Walking](Walking). |
 | **Send** box | A line for the game, as that character. |
+
+### Reloading a file
+
+The server watches `characters/`: an edited file shows on its card at once, with its error if it doesn't read, and a running bot takes a new `statline` straight away. For any other change, press the card's **↻**. The file is checked as `check` does, and a running bot is restarted on it: it logs off and on, and re-joins its party only if its leader is still in its room.
+
+Anything wrong refuses the reload, says why on the card, and leaves a running bot as it was: a file that doesn't read or has a problem, a character played in MudPlay, or a bot that couldn't log in again (no `login`, or no password). Applying a change without a logoff is [#94](https://github.com/jyurkiw/mudparty/issues/94).
 
 ### The sheet
 

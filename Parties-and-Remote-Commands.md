@@ -13,6 +13,34 @@ party:
 | `invite_by_injection` | `false` | When the leader is the character you play through mudparty's proxy, have mudparty type `invite <bot>` for you instead of the bot asking by telepath. See [Playing Through MudPlay](Playing-Through-MudPlay#invites-typed-for-you). |
 | `role` | `member` | `leader` for a character that leads: it joins no one, whatever `leader` says. |
 
+## Party files
+
+> **Coming with [#131](https://github.com/jyurkiw/mudparty/issues/131)–[#133](https://github.com/jyurkiw/mudparty/issues/133)** (open pull requests): the Characters page, the card's ✕, party files, and no automatic logins. Until they merge, each card has **Start** and **Stop**, and `autostart: true` starts a bot with the server.
+
+A party can also be a file in `parties/`, named after it: `Arena crew` is `parties/arena-crew.yaml`. The Characters page writes these; one written by hand reads the same.
+
+```yaml
+schema: 1
+name: Arena crew
+leader: Grond          # optional: the first member leads when it's left out
+members: [Grond, Braven, Tzarst]
+```
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `schema` | required | Must be `1`. |
+| `name` | required | 1 to 30 letters, digits, spaces, `-` or `_`. The file is named after it, in lower case with spaces as `-`; two names that make the same file can't both be parties. |
+| `members` | none | Character names, in order. A character is in one party at most: one listed in two stays in the first by file name. A name with no character file is kept, and shown greyed. |
+| `leader` | the first member | A member. The others join its party in the game when they log in. |
+
+- **For a member, the party file's leader takes the place of its own `party.leader`**, and a member that leads joins no one. A character in no party file goes by its own `party` settings.
+- **The members may send one another @ commands**, as if each were on the others' `remote.allow`: a bot invites only those it allows, so without this the leader would never invite its members, and they couldn't ask it to wait while they rest.
+- **The leader may be your main character**, played in MudPlay.
+- **A change takes effect at a member's next login**, or on its card's ↻. The game party isn't touched while it plays.
+- **The server watches `parties/`**, so a file edited by hand shows at once. The page writes a file whole, so a comment in it is lost then.
+- **`check`** reads a party file too: see [Checking Your Files](Checking-Your-Files).
+- The money settings ([#97](https://github.com/jyurkiw/mudparty/issues/97)) come later, in the same file.
+
 **How a bot joins**, once it's in the game:
 
 1. It sends `set follow normal`, so it sees full room descriptions while it's dragged along.

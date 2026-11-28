@@ -7,11 +7,20 @@ combat:
     - priority: ["*shaman*", "*mage*", "acolyte"]
     - assist_leader
     - fight_back
-  tiers:                         # attack spells, top down: the first that fits is cast
-    - { spell: lbol, min_mp: 60 }
-    - { spell: mmis, min_mp: 5 }
-  room_tiers:                    # room spells, when enough monsters are here
-    - { spell: fbal, min_mp: 40, min_enemies: 3 }
+  by_level:                      # spells and heals, planned by level
+    - levels: 1-7
+      spells:
+        - cast: mmis
+    - levels: 8-
+      heals:
+        - cast: mihe
+          when: { hp_below: 60% }
+      spells:
+        - cast: fbal
+          when: { enemies: 3-, min_mp: 40% }
+        - cast: lbol
+          when: { min_mp: 25% }
+        - cast: mmis
   melee: a                       # the attack command when no spell fits; none by default
 ```
 
@@ -42,7 +51,87 @@ What the engine knows of the room:
 - **`fight_back` rarely fires yet.** It answers only `<monster> moves to attack you!`. Most attacks print the monster's own words (`The kobold thief stabs you for 4 damage!`), which aren't read yet ([#85](https://github.com/jyurkiw/mudparty/issues/85)). To fight what comes, name the monsters in `priority`.
 - **Don't use `priority: ["*"]` on a bot that goes into town.** Shopkeepers are monsters too, and it would attack them as it shops ([#89](https://github.com/jyurkiw/mudparty/issues/89)).
 
-## Spell tiers
+## Spells by level
+
+```yaml
+combat:
+  melee: a
+  by_level:
+    - levels: 1-7            # 3-5, 8- (8 and up), -7, or one level
+      spells:
+        - cast: mmis
+    - levels: 8-
+      spells:
+        - cast: fbal         # a room spell, by the game data: cast bare
+          when: { enemies: 3-, min_mp: 40% }
+          max_casts: 2       # in this room, until it's clear
+        - cast: lbol
+          when: { min_mp: 25%, monsters: ["*shaman*"], routine: [kobold-loop] }
+          max_casts: 4       # at each monster
+        - cast: mmis
+```
+
+The first block whose `levels` hold the bot's level is used, and its spells are read from the top: the first rule that applies, that MP can pay for (the cost comes from the game data), that has casts left and that works on the target is cast. When none does, the bot uses `melee`, or does nothing with `none`. As MP comes back it climbs back up the list.
+
+| Setting | Meaning |
+|---|---|
+| `levels` | The levels the block is for: `1-7`, `8-` (8 and up), `-7`, or one level. |
+| `spells` | Attack spells, top down. |
+| `heals` | Heals, top down, tried before the attacks (below). |
+| `cast` | The spell's cast code (`mmis`, `lbol`). |
+| `when` | Every condition given must hold (below). |
+| `max_casts` | How many times to cast it: at each monster for a single-target spell, in the room until it's clear for a room spell. |
+
+**`when`** for a spell:
+
+| Condition | Holds when |
+|---|---|
+| `min_mp` | MP is at least this: points, or a share of the maximum (`40%`). The spell's cost must be met too. |
+| `enemies` | This many monsters are in the room, a range like `levels`. |
+| `monsters` | A monster matches one of these case-blind globs: the target for a single-target spell, anyone in the room for a room spell. |
+| `routine` | The bot runs one of these routines, by name. |
+
+- **Room spells**: the game data says which spells go at the whole room; they're cast bare.
+- **Counting casts**: from the game's own lines (the spell's message, or the failed or resisted cast), never from what was sent, since a spell repeats every round by itself.
+- **The level** comes from `exp`. The bot asks for it once it's in the game, and starts no fight until it knows.
+- **`check`** names any cast code the game data hasn't.
+
+## Heals
+
+```yaml
+by_level:
+  - levels: 10-
+    heals:
+      - cast: mrai         # a party spell, by the game data: cast bare
+        when: { hp_below: 70%, allies: 2-, min_mp: 30% }
+      - cast: mahe
+        on: [self, party]  # or names: [Raijin]
+        when: { hp_below: 50%, min_mp: 10 }
+      - cast: mihe
+        on: [self]
+        when: { hp_below: 80%, enemies: 0 }   # only out of a fight
+    spells:
+      - cast: mmis
+```
+
+A block's heals come before its attacks, at most one heal a round.
+
+| Setting | Meaning |
+|---|---|
+| `on` | Whom it's for: `self` (the default); `party`, the other characters this server runs, while the room lists them here; or names. |
+| `when.hp_below` | The target's HP line, a share or points. Needed. |
+| `when.min_mp` | The healer's own MP held in reserve. |
+| `when.allies` | How many are below the line: for a party spell, everyone in the party here, the healer too. By default a party spell goes when one of them is. |
+| `when.enemies`, `when.routine` | As for spells. |
+
+- **Who goes first**: the most hurt, by share of their maximum. A heal for the healer goes out as the bare code.
+- **Where HP comes from**: each character's own prompts, passed on by the server, so players the server doesn't run aren't healed. A share needs the maximum, which the bot's statline shows (`%H`).
+- **In a fight** a heal breaks off silvermere's auto-combat, so the bot takes its attack up again the round after.
+- Heals stop with `@auto-combat off`, but not with `@auto-nuke off`.
+
+## Spell tiers (the older form)
+
+`tiers` and `room_tiers` still work: they're read as a block for every level after the `by_level` blocks.
 
 ```yaml
 tiers:

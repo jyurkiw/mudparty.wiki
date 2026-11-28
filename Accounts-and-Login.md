@@ -31,7 +31,7 @@ login:
 
 `default-silvermere` waits for `Username:` and sends the account, waits for `Password:` and sends the password, answers `M` at `Make your selection (X to exit):` and `E` at `[MAJORMUD]:`, and is in the game at the first prompt.
 
-A login that fails stops the bot, and its card says why. It isn't tried again by itself; press **Start** when you've fixed the cause:
+A login that fails stops the bot, and its card says why. It isn't tried again by itself; log it in again from the Characters page when you've fixed the cause (its card stays on Status with the reason until you dismiss it):
 
 - the account name or password was refused (`Invalid Credentials`);
 - the account is locked for some minutes (`Too many failed logins`);

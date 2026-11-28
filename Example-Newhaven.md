@@ -19,7 +19,7 @@ One bot runs a Warrior through Newhaven's arena by itself, from a new character 
      Ermias: "the password"
    ```
 4. Check it: `mudparty-server check characters/Ermias.yaml --level 1 --root <data root>` should say it's fine.
-5. Start the server and press **Start** on Ermias's card.
+5. Start the server and press **Log in** beside Ermias on the Characters page.
 
 The character must exist in the game and stand somewhere it can walk to Newhaven from. A Warrior with its creation points in strength, health and agility stands a fair chance against the bear at level 3; one with none spent loses to it.
 

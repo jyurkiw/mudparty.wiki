@@ -22,9 +22,9 @@ This wiki covers every setting and every script you write by hand. Until the web
 ## What a bot can do
 
 - [Accounts and Login](Accounts-and-Login): logging in, written login steps, and the statline.
-- [Combat](Combat): targeting rules, spell tiers, room spells, melee, and stealth openers.
+- [Combat](Combat): targeting rules, spells and heals by level, melee, and stealth openers.
 - [Resting](Resting): when to rest and when to stop.
-- [Parties and @ Commands](Parties-and-Remote-Commands): following a leader, and taking orders by telepath.
+- [Parties and @ Commands](Parties-and-Remote-Commands): following a leader, party files, and taking orders by telepath.
 - [Walking](Walking): routes, doors, and rooms and exits to avoid.
 - [Routines](Routines): rest, camp, circuits of lairs, gear, and training.
 

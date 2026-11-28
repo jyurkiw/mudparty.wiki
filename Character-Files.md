@@ -2,7 +2,7 @@ One YAML file per character in `characters/`, named after it: `characters/Ermias
 
 **The extension must be `.yaml`.** A `characters/Ermias.yml` is ignored without a word, and no card appears.
 
-The server watches `characters/`. An edited file shows on the character's card at once, and a file that doesn't read shows its error there. A running bot takes a new `statline` straight away; for any other change, stop and start the bot (reloading a running bot is [#94](https://github.com/jyurkiw/mudparty/issues/94)).
+The server watches `characters/`. An edited file shows on the character's card at once, and a file that doesn't read shows its error there. A running bot takes a new `statline` straight away; for any other change, press the card's ↻ (see [reloading a file](Running-the-Server#reloading-a-file)).
 
 **A bot needs a way to attack.** `targeting` only picks the target. Without `melee: a` (or spell `tiers`), the bot picks targets and never attacks, and nothing says why ([#93](https://github.com/jyurkiw/mudparty/issues/93) is a validator to catch traps like this).
 
@@ -12,7 +12,6 @@ The server watches `characters/`. An edited file shows on the character's card a
 schema: 1
 name: Ermias
 class: Mage
-autostart: true
 login:
   account: Ermias
 party:
@@ -65,11 +64,11 @@ Name it in `mudparty.toml` as `main_character` (see [Server Config](Server-Confi
 | `schema` | required | The file format. Must be `1`. | |
 | `name` | required | The character's first name, as the game knows it. The file is named after it. | |
 | `class` | none | The class, by its game name (`Warrior`, `Mage`). Shown on the card, and used to find a trainer that trains this class. | [Routines](Routines#train) |
-| `autostart` | `false` | Start as a bot when the server starts. Otherwise press **Start** on its card. | |
+| `autostart` | `false` | No longer used: log characters in from the Characters page. Still read, so older files load, and the editor warns about it. (Until [#131](https://github.com/jyurkiw/mudparty/issues/131) merges, it starts the bot with the server.) | [Running the Server](Running-the-Server#characters) |
 | `login` | none | How the bot logs in. Without it the character can't run as a bot. | [Accounts and Login](Accounts-and-Login) |
 | `statline` | `"[HP=%h/%H,MA=%m/%M]:%r"` | The statline a bot sets so it can read its HP and MP. | [Accounts and Login](Accounts-and-Login#the-statline) |
 | `statline_restore` | `true` | Put the character's own statline back on a clean logoff. | [Accounts and Login](Accounts-and-Login#the-statline) |
-| `party` | no leader | Whose party to join after login. | [Parties](Parties-and-Remote-Commands) |
+| `party` | no leader | Whose party to join after login. A party file's leader takes its place. | [Parties](Parties-and-Remote-Commands) |
 | `remote` | nobody allowed | Who may send it @ commands, and on which channels. | [@ Commands](Parties-and-Remote-Commands#-commands) |
 | `automation` | all on | Whether combat, attack spells and resting start switched on. | below |
 | `combat` | no rules | What it attacks, and with what. | [Combat](Combat) |
