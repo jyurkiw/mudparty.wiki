@@ -32,7 +32,8 @@ What the engine knows of the room:
 
 - **Its monsters** come from the room display's `Also here:` line. A name counts as a monster only if it is a monster name from the game data, or ends with one (`large kobold` is a `kobold`), so a player is never attacked by mistake.
 - **A monster that leaves** (`<monster> just left to the north.`, or upwards, downwards) comes off the list, and a target that ran is let go.
-- **A monster that arrives** isn't seen until the room is drawn again, since arrivals print each monster's own words. A routine's camp redraws the room every few seconds for this.
+- **A monster that arrives** is seen from its arrival line, though each monster's is its own words (`A angry giant rat creeps into the room from nowhere.`, `kobold moves into the room from the east.`): the monster is the longest run of words before `into the room` that's a monster's name, whatever source follows. A player walking in isn't one.
+- **The leader's target** is taken as here as soon as the leader attacks it (`<Leader> moves to attack <target>.`), seen arriving or not, so a party bot that never looks round still assists against every newcomer.
 - **A kill** is the experience line (`You gain 40 experience.`), or, past the experience a character may hold untrained, `You have progressed too far without training to acquire anymore experience!` in its place. On a kill the bot picks its next target at once, and never casts at the corpse.
 - **Once picked, a target is kept** until it dies or leaves, so the bot doesn't flip between monsters. A kill order takes over at once.
 - **Shared names:** the game attacks the first monster of a name, so two `kobold`s are fought in the game's order.

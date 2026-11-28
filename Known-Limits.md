@@ -12,7 +12,6 @@ What mudparty doesn't do yet, and the open issues worth knowing about while you 
 | A statline of `Off` | silvermere sends no prompt, so a bot can't finish logging in. Turn the statline on first. | [#50](https://github.com/jyurkiw/mudparty/issues/50) |
 | Editing a running bot's file | Only a new `statline` applies at once; stop and start the bot for anything else. | [#94](https://github.com/jyurkiw/mudparty/issues/94) |
 | `secrets.yaml` | Read only when the server starts: restart it after adding a password. | [#94](https://github.com/jyurkiw/mudparty/issues/94) |
-| Arrivals aren't read | A monster walking in isn't seen until the room is drawn again; a camp looks every 5 s for this. | [#85](https://github.com/jyurkiw/mudparty/issues/85) |
 | An attack sent twice | Just after `*Combat Engaged*`, now and then, which turns combat off for a moment. Kills still happen. | [#87](https://github.com/jyurkiw/mudparty/issues/87) |
 | A torch that burns out | Replaced only at the next gear check, after a rest. | [#86](https://github.com/jyurkiw/mudparty/issues/86) |
 | A circuit's HP line on the way | Checked as it sets off; a bot worn down on the way (by another lair it walks through) still goes in. | [#88](https://github.com/jyurkiw/mudparty/issues/88) |
